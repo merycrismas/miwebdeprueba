@@ -7,11 +7,11 @@
   <meta name="description" content="Pastelería trompe-l'œil en Valencia: pasteles que imitan la fruta. Explora la colección en 3D y haz tu pedido.">
   <meta property="og:title" content="Atelier Sucre · Fruta que no es fruta">
   <meta property="og:description" content="Pastelería trompe-l'œil en Valencia. Colección en 3D y pedidos online.">
-  <meta property="og:image" content="img/renders/manzana.webp">
+  <meta property="og:image" content="img/renders/frambuesa.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261216c">
+  <link rel="stylesheet" href="styles.css?v=20261216d">
   <script type="importmap">
   {
     "imports": {
@@ -49,16 +49,17 @@
     </div>
 
     <div class="stage" id="stage">
-      <img class="stage__poster" id="stagePoster" src="img/renders/manzana.webp" alt="Pastel trompe-l'œil con forma de manzana" fetchpriority="high">
+      <img class="stage__poster" id="stagePoster" src="img/renders/frambuesa.webp" alt="Pastel trompe-l'œil con forma de frambuesa" fetchpriority="high">
       <canvas id="stageCanvas" aria-label="Pastel en 3D, arrástralo para girarlo"></canvas>
       <div class="stage__info">
-        <p class="stage__name" id="stageName">Manzana</p>
+        <p class="stage__name" id="stageName">Frambuesa</p>
         <p class="stage__hint" id="stageHint">Arrastra para girar · toca para abrirlo</p>
         <p class="stage__sabor" id="stageSabor"></p>
       </div>
       <button class="stage__open" id="stageOpen" aria-pressed="false">Ver por dentro</button>
       <div class="chips" id="chips" role="tablist">
-        <button class="chip is-active" data-tipo="manzana">Manzana</button>
+        <button class="chip is-active" data-tipo="frambuesa">Frambuesa</button>
+        <button class="chip" data-tipo="manzana">Manzana</button>
         <button class="chip" data-tipo="limon">Limón</button>
         <button class="chip" data-tipo="melocoton">Melocotón</button>
         <button class="chip" data-tipo="avellana">Avellana</button>
@@ -79,9 +80,15 @@
   <section class="section" id="coleccion">
     <div class="section__head">
       <p class="tag">Colección 01</p>
-      <h2>Cinco piezas,<br>un solo engaño.</h2>
+      <h2>Seis piezas,<br>un solo engaño.</h2>
     </div>
     <div class="grid" id="grid">
+      <article class="item reveal">
+        <div class="item__img"><img class="item__open" src="img/renders/frambuesa-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/frambuesa.webp" alt="Pastel frambuesa" loading="lazy"></div>
+        <div class="item__meta"><h3>Frambuesa</h3><span class="price">7,50 €</span></div>
+        <p>Confitura de frambuesa, ganache de vainilla y bizcocho de almendra.</p>
+        <a href="#encargos" class="item__link" data-producto="Frambuesa">Encargar →</a>
+      </article>
       <article class="item reveal">
         <div class="item__img"><img class="item__open" src="img/renders/manzana-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/manzana.webp" alt="Pastel manzana" loading="lazy"></div>
         <div class="item__meta"><h3>Manzana</h3><span class="price">7,50 €</span></div>
@@ -116,7 +123,7 @@
         <div class="item__box">
           <p class="tag">Caja</p>
           <h3>Surtido<br>de 6 piezas</h3>
-          <p>Una de cada y una sorpresa de temporada. Ideal para regalar.</p>
+          <p>Las seis piezas de la colección. Ideal para regalar.</p>
           <span class="price">42 €</span>
           <a href="#encargos" class="btn btn--light" data-producto="Caja surtida de 6">Encargar caja</a>
         </div>
@@ -128,7 +135,7 @@
   <!-- POR DENTRO -->
   <section class="inside" id="dentro">
     <div class="inside__grid">
-      <div class="inside__img reveal"><img src="img/renders/limoncorte.webp" alt="Corte del pastel limón con sus capas" loading="lazy"></div>
+      <div class="inside__img reveal"><img src="img/renders/frambuesa-abierto.webp" alt="Pastel frambuesa abierto con sus capas" loading="lazy"></div>
       <div class="inside__text reveal">
         <p class="tag">Por dentro</p>
         <h2>Cuatro capas<br>bajo la piel.</h2>
@@ -136,7 +143,7 @@
           <li><span>01</span><div><strong>Piel</strong>Chocolate blanco coloreado, de apenas un milímetro.</div></li>
           <li><span>02</span><div><strong>Ganache montada</strong>Ligera, de vainilla de Madagascar.</div></li>
           <li><span>03</span><div><strong>Bizcocho</strong>Empapado en almíbar de la propia fruta.</div></li>
-          <li><span>04</span><div><strong>Corazón</strong>Crema o compota de fruta de temporada.</div></li>
+          <li><span>04</span><div><strong>Corazón</strong>Confitura o crema de la fruta, según la pieza.</div></li>
         </ol>
       </div>
     </div>
@@ -167,6 +174,7 @@
           <label>Producto*
             <select name="producto" id="producto" required>
               <option value="">Elige…</option>
+              <option>Frambuesa</option>
               <option>Manzana</option>
               <option>Limón</option>
               <option>Melocotón</option>
@@ -237,7 +245,7 @@
 
   <a href="#encargos" class="float-cta">Encargar</a>
 
-  <script src="script.js?v=20261216c"></script>
-  <script type="module" src="js/hero3d.js?v=20261216c"></script>
+  <script src="script.js?v=20261216d"></script>
+  <script type="module" src="js/hero3d.js?v=20261216d"></script>
 </body>
 </html>

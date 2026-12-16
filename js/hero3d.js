@@ -1,5 +1,5 @@
 // Visor 3D interactivo de la portada: girar y abrir para ver el interior
-import { crearEscena, PASTELES } from "./pasteles3d.js?v=20261216c";
+import { crearEscena, PASTELES } from "./pasteles3d.js?v=20261216d";
 
 const stage = document.getElementById("stage");
 const canvas = document.getElementById("stageCanvas");
@@ -8,7 +8,7 @@ const nombre = document.getElementById("stageName");
 const hint = document.getElementById("stageHint");
 const sabor = document.getElementById("stageSabor");
 const boton = document.getElementById("stageOpen");
-let tipo = "manzana";
+let tipo = "frambuesa";
 
 function alCambiar(abierto) {
   stage.classList.toggle("is-open", abierto);
