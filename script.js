@@ -30,12 +30,10 @@ links.querySelectorAll("a").forEach(a =>
   })
 );
 
-/* ---------- Imágenes que aún no existen: muestra el placeholder ---------- */
-document.querySelectorAll(".ph img").forEach(img => {
-  const hide = () => img.classList.add("is-missing");
-  if (img.complete && img.naturalWidth === 0) hide();
-  img.addEventListener("error", hide);
-});
+/* ---------- "Encargar" en la colección: preselecciona el producto ---------- */
+document.querySelectorAll("[data-producto]").forEach(a =>
+  a.addEventListener("click", () => { document.getElementById("producto").value = a.dataset.producto; })
+);
 
 /* ---------- Animación de aparición ---------- */
 const io = new IntersectionObserver(entries => {
@@ -87,7 +85,7 @@ function construirMensaje() {
     `• Teléfono: ${d.telefono}`,
     d.email ? `• Email: ${d.email}` : null,
     `• Producto: ${d.producto}`,
-    `• Raciones/piezas: ${d.raciones}`,
+    `• Unidades: ${d.unidades}`,
     `• Fecha: ${fechaBonita}`,
     `• Entrega: ${d.entrega}`,
     d.alergias ? `• Alergias: ${d.alergias}` : null,

@@ -3,136 +3,150 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atelier Sucre · Alta pastelería en Valencia</title>
-  <meta name="description" content="Pastelería de autor en Valencia. Tartas por encargo, petit fours y mesas dulces para eventos. Recogida en el obrador o entrega en Valencia ciudad.">
-  <meta property="og:title" content="Atelier Sucre · Alta pastelería en Valencia">
-  <meta property="og:description" content="Tartas por encargo, petit fours y mesas dulces. Haz tu pedido online.">
-  <meta property="og:type" content="website">
+  <title>Atelier Sucre · Fruta que no es fruta · Valencia</title>
+  <meta name="description" content="Pastelería trompe-l'œil en Valencia: pasteles que imitan la fruta. Explora la colección en 3D y haz tu pedido.">
+  <meta property="og:title" content="Atelier Sucre · Fruta que no es fruta">
+  <meta property="og:description" content="Pastelería trompe-l'œil en Valencia. Colección en 3D y pedidos online.">
+  <meta property="og:image" content="img/renders/manzana.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
 
-  <!-- NAV -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#inicio" class="logo">Atelier <em>Sucre</em></a>
-      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+      <a href="#inicio" class="logo">atelier<span>sucre</span></a>
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav__links" id="navLinks">
-        <a href="#obrador">El obrador</a>
         <a href="#coleccion">Colección</a>
-        <a href="#galeria">Galería</a>
+        <a href="#dentro">Por dentro</a>
         <a href="#faq">Preguntas</a>
-        <a href="#encargos" class="btn btn--small">Hacer un pedido</a>
+        <a href="#encargos" class="btn btn--small">Encargar</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO 3D -->
   <section class="hero" id="inicio">
-    <div class="hero__text reveal">
-      <p class="eyebrow">Alta pastelería · Valencia</p>
-      <h1>El oficio de lo <em>delicado</em></h1>
-      <p class="hero__lead">Tartas de autor, petit fours y mesas dulces elaboradas a mano, por encargo y con producto de temporada.</p>
+    <div class="hero__text">
+      <p class="tag">Trompe-l'œil · Valencia</p>
+      <h1>Fruta que<br>no es <span class="accent">fruta.</span></h1>
+      <p class="hero__lead">Pasteles esculpidos a mano que imitan la fruta hasta el último detalle. Por fuera, una piel fina de chocolate. Por dentro, cremas, bizcocho y fruta de verdad.</p>
       <div class="hero__cta">
-        <a href="#encargos" class="btn">Encargar ahora</a>
+        <a href="#encargos" class="btn">Hacer un pedido</a>
         <a href="#coleccion" class="btn btn--ghost">Ver colección</a>
       </div>
     </div>
-    <figure class="hero__media reveal">
-      <div class="ph ph--tall" data-label="Foto principal">
-        <img src="img/hero.jpg" alt="Tarta de autor de Atelier Sucre" fetchpriority="high">
-      </div>
-      <figcaption>Tarta de frambuesa, pistacho y rosa</figcaption>
-    </figure>
-  </section>
 
-  <!-- OBRADOR -->
-  <section class="section about" id="obrador">
-    <div class="about__grid">
-      <div class="ph ph--square reveal" data-label="Foto del obrador">
-        <img src="img/obrador.jpg" alt="Nuestro obrador en Valencia" loading="lazy">
+    <div class="stage" id="stage">
+      <img class="stage__poster" id="stagePoster" src="img/renders/manzana.webp" alt="Pastel trompe-l'œil con forma de manzana" fetchpriority="high">
+      <canvas id="stageCanvas" aria-label="Pastel en 3D, arrástralo para girarlo"></canvas>
+      <div class="stage__info">
+        <p class="stage__name" id="stageName">Manzana</p>
+        <p class="stage__hint">Arrastra para girar</p>
       </div>
-      <div class="about__text reveal">
-        <p class="eyebrow">El obrador</p>
-        <h2>Pequeñas series, <em>sin atajos</em></h2>
-        <p>Trabajamos con mantequilla de primera, chocolate de origen y fruta de la huerta valenciana. Cada pieza se elabora el mismo día de la entrega, en tiradas cortas, para que llegue a tu mesa en su mejor momento.</p>
-        <ul class="stats">
-          <li><strong>72 h</strong><span>de antelación</span></li>
-          <li><strong>100%</strong><span>hecho a mano</span></li>
-          <li><strong>Temporada</strong><span>carta cambiante</span></li>
-        </ul>
+      <div class="chips" id="chips" role="tablist">
+        <button class="chip is-active" data-tipo="manzana">Manzana</button>
+        <button class="chip" data-tipo="limon">Limón</button>
+        <button class="chip" data-tipo="melocoton">Melocotón</button>
+        <button class="chip" data-tipo="avellana">Avellana</button>
+        <button class="chip" data-tipo="fresa">Fresa</button>
       </div>
     </div>
   </section>
+
+  <!-- MARQUESINA -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Hecho a mano</span><span>·</span><span>Fruta de temporada</span><span>·</span><span>Pedidos con 72 h</span><span>·</span><span>Valencia</span><span>·</span>
+      <span>Hecho a mano</span><span>·</span><span>Fruta de temporada</span><span>·</span><span>Pedidos con 72 h</span><span>·</span><span>Valencia</span><span>·</span>
+    </div>
+  </div>
 
   <!-- COLECCIÓN -->
   <section class="section" id="coleccion">
-    <div class="section__head reveal">
-      <p class="eyebrow">Colección</p>
-      <h2>Para cada <em>ocasión</em></h2>
+    <div class="section__head">
+      <p class="tag">Colección 01</p>
+      <h2>Cinco piezas,<br>un solo engaño.</h2>
     </div>
-    <div class="cards">
-      <article class="card reveal">
-        <div class="ph ph--card" data-label="Tartas">
-          <img src="img/tartas.jpg" alt="Tarta de celebración" loading="lazy">
-        </div>
-        <div class="card__body">
-          <h3>Tartas de celebración</h3>
-          <p>Cumpleaños, aniversarios y bodas íntimas. Sabores y acabados a medida.</p>
-          <p class="price">Desde 45 € · 8 raciones</p>
-        </div>
+    <div class="grid" id="grid">
+      <article class="item reveal">
+        <div class="item__img"><img src="img/renders/manzana.webp" alt="Pastel manzana" loading="lazy"></div>
+        <div class="item__meta"><h3>Manzana</h3><span class="price">7,50 €</span></div>
+        <p>Compota de manzana asada, caramelo de mantequilla salada y bizcocho de vainilla.</p>
+        <a href="#encargos" class="item__link" data-producto="Manzana">Encargar →</a>
       </article>
-      <article class="card reveal">
-        <div class="ph ph--card" data-label="Petit fours">
-          <img src="img/petitfours.jpg" alt="Caja de petit fours" loading="lazy">
-        </div>
-        <div class="card__body">
-          <h3>Petit fours</h3>
-          <p>Cajas de 12 o 24 piezas: tartaletas, macarons, éclairs y bombones.</p>
-          <p class="price">Desde 28 € · 12 piezas</p>
-        </div>
+      <article class="item reveal">
+        <div class="item__img"><img src="img/renders/limon.webp" alt="Pastel limón" loading="lazy"></div>
+        <div class="item__meta"><h3>Limón</h3><span class="price">7,50 €</span></div>
+        <p>Crema de limón, ganache de vainilla y bizcocho empapado en almíbar cítrico.</p>
+        <a href="#encargos" class="item__link" data-producto="Limón">Encargar →</a>
       </article>
-      <article class="card reveal">
-        <div class="ph ph--card" data-label="Mesas dulces">
-          <img src="img/mesadulce.jpg" alt="Mesa dulce para evento" loading="lazy">
-        </div>
-        <div class="card__body">
-          <h3>Mesas dulces y eventos</h3>
-          <p>Diseño completo para empresas, bodas y celebraciones privadas.</p>
-          <p class="price">Presupuesto a medida</p>
+      <article class="item reveal">
+        <div class="item__img"><img src="img/renders/melocoton.webp" alt="Pastel melocotón" loading="lazy"></div>
+        <div class="item__meta"><h3>Melocotón</h3><span class="price">8,00 €</span></div>
+        <p>Melocotón de viña confitado, crema de almendra y mousse de té blanco.</p>
+        <a href="#encargos" class="item__link" data-producto="Melocotón">Encargar →</a>
+      </article>
+      <article class="item reveal">
+        <div class="item__img"><img src="img/renders/avellana.webp" alt="Pastel avellana" loading="lazy"></div>
+        <div class="item__meta"><h3>Avellana</h3><span class="price">7,00 €</span></div>
+        <p>Praliné de avellana tostada, ganache de chocolate con leche y crujiente.</p>
+        <a href="#encargos" class="item__link" data-producto="Avellana">Encargar →</a>
+      </article>
+      <article class="item reveal">
+        <div class="item__img"><img src="img/renders/fresa.webp" alt="Pastel fresa" loading="lazy"></div>
+        <div class="item__meta"><h3>Fresa</h3><span class="price">7,00 €</span></div>
+        <p>Fresa fresca, gel de fresa y albahaca y mousse ligera de vainilla.</p>
+        <a href="#encargos" class="item__link" data-producto="Fresa">Encargar →</a>
+      </article>
+      <article class="item item--box reveal">
+        <div class="item__box">
+          <p class="tag">Caja</p>
+          <h3>Surtido<br>de 6 piezas</h3>
+          <p>Una de cada y una sorpresa de temporada. Ideal para regalar.</p>
+          <span class="price">42 €</span>
+          <a href="#encargos" class="btn btn--light" data-producto="Caja surtida de 6">Encargar caja</a>
         </div>
       </article>
     </div>
+    <p class="disclaimer">Imágenes 3D ilustrativas. Cada pieza se hace a mano y puede variar ligeramente.</p>
   </section>
 
-  <!-- GALERÍA -->
-  <section class="section gallery-wrap" id="galeria">
-    <div class="section__head reveal">
-      <p class="eyebrow">Galería</p>
-      <h2>Trabajos <em>recientes</em></h2>
+  <!-- POR DENTRO -->
+  <section class="inside" id="dentro">
+    <div class="inside__grid">
+      <div class="inside__img reveal"><img src="img/renders/limoncorte.webp" alt="Corte del pastel limón con sus capas" loading="lazy"></div>
+      <div class="inside__text reveal">
+        <p class="tag">Por dentro</p>
+        <h2>Cuatro capas<br>bajo la piel.</h2>
+        <ol class="layers">
+          <li><span>01</span><div><strong>Piel</strong>Chocolate blanco coloreado, de apenas un milímetro.</div></li>
+          <li><span>02</span><div><strong>Ganache montada</strong>Ligera, de vainilla de Madagascar.</div></li>
+          <li><span>03</span><div><strong>Bizcocho</strong>Empapado en almíbar de la propia fruta.</div></li>
+          <li><span>04</span><div><strong>Corazón</strong>Crema o compota de fruta de temporada.</div></li>
+        </ol>
+      </div>
     </div>
-    <div class="gallery">
-      <div class="ph g1 reveal" data-label="Galería 1"><img src="img/galeria-1.jpg" alt="Trabajo reciente 1" loading="lazy"></div>
-      <div class="ph g2 reveal" data-label="Galería 2"><img src="img/galeria-2.jpg" alt="Trabajo reciente 2" loading="lazy"></div>
-      <div class="ph g3 reveal" data-label="Galería 3"><img src="img/galeria-3.jpg" alt="Trabajo reciente 3" loading="lazy"></div>
-      <div class="ph g4 reveal" data-label="Galería 4"><img src="img/galeria-4.jpg" alt="Trabajo reciente 4" loading="lazy"></div>
-      <div class="ph g5 reveal" data-label="Galería 5"><img src="img/galeria-5.jpg" alt="Trabajo reciente 5" loading="lazy"></div>
-    </div>
-    <p class="gallery__more reveal"><a href="https://instagram.com/" target="_blank" rel="noopener">Más en Instagram →</a></p>
   </section>
 
   <!-- ENCARGOS -->
   <section class="section order" id="encargos">
     <div class="order__grid">
-      <div class="order__info reveal">
-        <p class="eyebrow">Encargos</p>
-        <h2>Haz tu <em>pedido</em></h2>
-        <p>Rellena el formulario y te lo enviamos por WhatsApp para confirmar disponibilidad, precio final y forma de pago. Nada se cobra hasta que lo confirmemos contigo.</p>
+      <div class="order__info">
+        <p class="tag">Encargos</p>
+        <h2>Pide el tuyo.</h2>
+        <p>Rellena el formulario y te lo enviamos por WhatsApp para confirmar disponibilidad, precio final y pago. No se cobra nada hasta que lo confirmemos contigo.</p>
         <ol class="steps">
           <li><span>1</span>Envías tu pedido</li>
           <li><span>2</span>Te confirmamos en menos de 24 h</li>
@@ -141,36 +155,29 @@
         <p class="note">Antelación mínima: 72 horas. Entregas en Valencia ciudad y área metropolitana.</p>
       </div>
 
-      <form class="form reveal" id="orderForm" novalidate>
+      <form class="form" id="orderForm" novalidate>
         <div class="form__row">
-          <label>Nombre*
-            <input type="text" name="nombre" required autocomplete="name">
-          </label>
-          <label>Teléfono*
-            <input type="tel" name="telefono" required autocomplete="tel" pattern="[0-9+ ]{9,15}">
-          </label>
+          <label>Nombre*<input type="text" name="nombre" required autocomplete="name"></label>
+          <label>Teléfono*<input type="tel" name="telefono" required autocomplete="tel" pattern="[0-9+ ]{9,15}"></label>
         </div>
-        <label>Email
-          <input type="email" name="email" autocomplete="email">
-        </label>
+        <label>Email<input type="email" name="email" autocomplete="email"></label>
         <div class="form__row">
           <label>Producto*
-            <select name="producto" required>
+            <select name="producto" id="producto" required>
               <option value="">Elige…</option>
-              <option>Tarta de celebración</option>
-              <option>Caja de petit fours</option>
-              <option>Mesa dulce / evento</option>
-              <option>Otro</option>
+              <option>Manzana</option>
+              <option>Limón</option>
+              <option>Melocotón</option>
+              <option>Avellana</option>
+              <option>Fresa</option>
+              <option>Caja surtida de 6</option>
+              <option>Evento / pedido especial</option>
             </select>
           </label>
-          <label>Raciones / piezas*
-            <input type="number" name="raciones" min="1" max="300" required>
-          </label>
+          <label>Unidades*<input type="number" name="unidades" min="1" max="300" value="1" required></label>
         </div>
         <div class="form__row">
-          <label>Fecha*
-            <input type="date" name="fecha" id="fecha" required>
-          </label>
+          <label>Fecha*<input type="date" name="fecha" id="fecha" required></label>
           <label>Entrega*
             <select name="entrega" required>
               <option value="">Elige…</option>
@@ -179,15 +186,11 @@
             </select>
           </label>
         </div>
-        <label>Alergias o intolerancias
-          <input type="text" name="alergias" placeholder="Ej.: sin frutos secos">
-        </label>
-        <label>Cuéntanos tu idea
-          <textarea name="mensaje" rows="4" placeholder="Sabores, colores, texto en la tarta…"></textarea>
-        </label>
+        <label>Alergias o intolerancias<input type="text" name="alergias" placeholder="Ej.: sin frutos secos"></label>
+        <label>Comentarios<textarea name="mensaje" rows="3" placeholder="Es para un regalo, una mesa dulce…"></textarea></label>
         <label class="check">
           <input type="checkbox" name="privacidad" required>
-          <span>He leído y acepto la <a href="#" id="privacyLink">política de privacidad</a>.*</span>
+          <span>He leído y acepto la <a href="#">política de privacidad</a>.*</span>
         </label>
         <p class="form__error" id="formError" role="alert"></p>
         <button type="submit" class="btn btn--full">Enviar pedido por WhatsApp</button>
@@ -198,59 +201,41 @@
 
   <!-- FAQ -->
   <section class="section faq" id="faq">
-    <div class="section__head reveal">
-      <p class="eyebrow">Preguntas frecuentes</p>
-      <h2>Antes de <em>encargar</em></h2>
-    </div>
+    <div class="section__head"><p class="tag">Preguntas</p><h2>Antes de encargar.</h2></div>
     <div class="faq__list">
-      <details class="reveal">
-        <summary>¿Con cuánta antelación debo hacer el pedido?</summary>
-        <p>Un mínimo de 72 horas para tartas y petit fours. Para mesas dulces y bodas, recomendamos al menos tres semanas.</p>
-      </details>
-      <details class="reveal">
-        <summary>¿Hacéis entregas a domicilio?</summary>
-        <p>Sí, en Valencia ciudad y área metropolitana. El coste depende de la zona y te lo indicamos al confirmar.</p>
-      </details>
-      <details class="reveal">
-        <summary>¿Tenéis opciones para alergias?</summary>
-        <p>Indícanos cualquier alergia en el pedido. Disponemos de la información de alérgenos de cada elaboración. Trabajamos en un obrador donde se manipulan gluten, lácteos, huevo y frutos secos, por lo que no podemos garantizar la ausencia total de trazas.</p>
-      </details>
-      <details class="reveal">
-        <summary>¿Cómo se paga?</summary>
-        <p>Pedimos una señal del 50% al confirmar el pedido (Bizum o transferencia) y el resto en la entrega.</p>
-      </details>
+      <details><summary>¿Con cuánta antelación debo pedir?</summary><p>Un mínimo de 72 horas: cada pieza lleva varios pasos de elaboración y reposo. Para eventos, al menos tres semanas.</p></details>
+      <details><summary>¿Cuánto aguantan?</summary><p>Se conservan en nevera y están en su mejor momento el mismo día. Sácalas 15 minutos antes de comerlas.</p></details>
+      <details><summary>¿Hacéis entregas a domicilio?</summary><p>Sí, en Valencia ciudad y área metropolitana. El coste depende de la zona y te lo indicamos al confirmar.</p></details>
+      <details><summary>¿Y si tengo alergias?</summary><p>Indícalo en el pedido. Tenemos la información de alérgenos de cada pieza. En el obrador se manipulan gluten, lácteos, huevo y frutos secos, así que no podemos garantizar la ausencia total de trazas.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Señal del 50% al confirmar (Bizum o transferencia) y el resto en la entrega.</p></details>
     </div>
   </section>
 
   <!-- CONTACTO -->
   <section class="section contact" id="contacto">
-    <div class="contact__grid reveal">
+    <div class="contact__grid">
       <div>
-        <p class="eyebrow">Visítanos</p>
-        <h2>El <em>obrador</em></h2>
-        <address>
-          Calle Ejemplo, 00<br>
-          46000 Valencia
-        </address>
+        <p class="tag">Obrador</p>
+        <h2>Ven a vernos.</h2>
+        <address>Calle Ejemplo, 00<br>46000 Valencia</address>
         <p class="hours">Martes a sábado · 9:00–14:00 y 17:00–20:00<br>Domingo · 9:00–14:00</p>
         <p><a href="tel:+34600000000">+34 600 000 000</a> · <a href="mailto:hola@ateliersucre.es">hola@ateliersucre.es</a></p>
       </div>
       <div class="map">
-        <iframe title="Ubicación del obrador" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Valencia,Espa%C3%B1a&output=embed"></iframe>
+        <iframe title="Ubicación del obrador" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Valencia,Espa%C3%B1a&output=embed"></iframe>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <a href="#inicio" class="logo">Atelier <em>Sucre</em></a>
-    <p>© <span id="year"></span> Atelier Sucre · Alta pastelería en Valencia</p>
-    <p class="footer__links"><a href="#" id="privacyLink2">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+    <a href="#inicio" class="logo">atelier<span>sucre</span></a>
+    <p>© <span id="year"></span> Atelier Sucre · Pastelería trompe-l'œil en Valencia</p>
+    <p class="footer__links"><a href="#">Privacidad</a> · <a href="#">Aviso legal</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
   </footer>
 
-  <!-- Botón flotante -->
-  <a href="#encargos" class="float-cta" aria-label="Hacer un pedido">Pedir</a>
+  <a href="#encargos" class="float-cta">Encargar</a>
 
   <script src="script.js"></script>
+  <script type="module" src="js/hero3d.js"></script>
 </body>
 </html>
