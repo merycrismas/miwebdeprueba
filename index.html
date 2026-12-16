@@ -53,8 +53,10 @@
       <canvas id="stageCanvas" aria-label="Pastel en 3D, arrástralo para girarlo"></canvas>
       <div class="stage__info">
         <p class="stage__name" id="stageName">Manzana</p>
-        <p class="stage__hint">Arrastra para girar</p>
+        <p class="stage__hint" id="stageHint">Arrastra para girar · toca para abrirlo</p>
+        <p class="stage__sabor" id="stageSabor"></p>
       </div>
+      <button class="stage__open" id="stageOpen" aria-pressed="false">Ver por dentro</button>
       <div class="chips" id="chips" role="tablist">
         <button class="chip is-active" data-tipo="manzana">Manzana</button>
         <button class="chip" data-tipo="limon">Limón</button>
@@ -81,31 +83,31 @@
     </div>
     <div class="grid" id="grid">
       <article class="item reveal">
-        <div class="item__img"><img src="img/renders/manzana.webp" alt="Pastel manzana" loading="lazy"></div>
+        <div class="item__img"><img class="item__open" src="img/renders/manzana-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/manzana.webp" alt="Pastel manzana" loading="lazy"></div>
         <div class="item__meta"><h3>Manzana</h3><span class="price">7,50 €</span></div>
         <p>Compota de manzana asada, caramelo de mantequilla salada y bizcocho de vainilla.</p>
         <a href="#encargos" class="item__link" data-producto="Manzana">Encargar →</a>
       </article>
       <article class="item reveal">
-        <div class="item__img"><img src="img/renders/limon.webp" alt="Pastel limón" loading="lazy"></div>
+        <div class="item__img"><img class="item__open" src="img/renders/limon-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/limon.webp" alt="Pastel limón" loading="lazy"></div>
         <div class="item__meta"><h3>Limón</h3><span class="price">7,50 €</span></div>
         <p>Crema de limón, ganache de vainilla y bizcocho empapado en almíbar cítrico.</p>
         <a href="#encargos" class="item__link" data-producto="Limón">Encargar →</a>
       </article>
       <article class="item reveal">
-        <div class="item__img"><img src="img/renders/melocoton.webp" alt="Pastel melocotón" loading="lazy"></div>
+        <div class="item__img"><img class="item__open" src="img/renders/melocoton-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/melocoton.webp" alt="Pastel melocotón" loading="lazy"></div>
         <div class="item__meta"><h3>Melocotón</h3><span class="price">8,00 €</span></div>
         <p>Melocotón de viña confitado, crema de almendra y mousse de té blanco.</p>
         <a href="#encargos" class="item__link" data-producto="Melocotón">Encargar →</a>
       </article>
       <article class="item reveal">
-        <div class="item__img"><img src="img/renders/avellana.webp" alt="Pastel avellana" loading="lazy"></div>
+        <div class="item__img"><img class="item__open" src="img/renders/avellana-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/avellana.webp" alt="Pastel avellana" loading="lazy"></div>
         <div class="item__meta"><h3>Avellana</h3><span class="price">7,00 €</span></div>
         <p>Praliné de avellana tostada, ganache de chocolate con leche y crujiente.</p>
         <a href="#encargos" class="item__link" data-producto="Avellana">Encargar →</a>
       </article>
       <article class="item reveal">
-        <div class="item__img"><img src="img/renders/fresa.webp" alt="Pastel fresa" loading="lazy"></div>
+        <div class="item__img"><img class="item__open" src="img/renders/fresa-abierto.webp" alt="" loading="lazy" aria-hidden="true"><img src="img/renders/fresa.webp" alt="Pastel fresa" loading="lazy"></div>
         <div class="item__meta"><h3>Fresa</h3><span class="price">7,00 €</span></div>
         <p>Fresa fresca, gel de fresa y albahaca y mousse ligera de vainilla.</p>
         <a href="#encargos" class="item__link" data-producto="Fresa">Encargar →</a>
