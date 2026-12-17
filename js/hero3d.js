@@ -1,5 +1,5 @@
 // Visor 3D interactivo de la portada: girar y abrir para ver el interior
-import { crearEscena, PASTELES } from "./pasteles3d.js?v=20261216d";
+import { crearEscena, PASTELES } from "./pasteles3d.js?v=20261217a";
 
 const stage = document.getElementById("stage");
 const canvas = document.getElementById("stageCanvas");
